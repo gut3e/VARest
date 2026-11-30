@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { UserPlus, ArrowLeft, Mail, Lock, User, AlertCircle, Shield } from 'lucide-react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function Register({ onVoltarLogin, onLoginSucesso }) {
   const [nome, setNome] = useState('');
@@ -15,7 +15,7 @@ export default function Register({ onVoltarLogin, onLoginSucesso }) {
     setCarregando(true);
 
     try {
-      const response = await axios.post('http://localhost:3000/api/auth/register', {
+      const response = await api.post('/auth/register', {
         nome,
         email,
         senha,

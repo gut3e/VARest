@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { Calendar, MapPin, Clock, Shield, Plus, X, Check } from 'lucide-react';
 
 export default function Partidas() {
@@ -24,7 +24,7 @@ export default function Partidas() {
 
   async function carregarTimes() {
     try {
-      const response = await axios.get('http://localhost:3000/api/times');
+      const response = await api.get('/times');
       setTimesDisponiveis(response.data);
     } catch (error) {
       console.error('Erro ao buscar times:', error);
@@ -33,7 +33,7 @@ export default function Partidas() {
 
   async function carregarPartidas() {
     try {
-      const response = await axios.get('http://localhost:3000/api/matches');
+      const response = await api.get('/matches');
       setPartidas(response.data);
     } catch (error) {
       console.error('Erro ao buscar partidas:', error);
@@ -65,7 +65,7 @@ export default function Partidas() {
     setCarregando(true);
 
     try {
-      await axios.post('http://localhost:3000/api/matches', {
+      await api.post('/matches', {
         time_mandante_id: Number(novaPartida.time_mandante_id),
         time_visitante_id: Number(novaPartida.time_visitante_id),
         gols_mandante: Number(novaPartida.gols_mandante) || 0,

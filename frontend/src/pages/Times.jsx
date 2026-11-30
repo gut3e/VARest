@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { Shield, Plus, Search, MapPin, Calendar, Users, X, Check, Trash2 } from 'lucide-react';
 
 export default function Times() {
@@ -21,7 +21,7 @@ export default function Times() {
 
   async function carregarTimes() {
     try {
-      const response = await axios.get('http://localhost:3000/api/times');
+      const response = await api.get('/times');
       const formatados = response.data.map((t) => ({
         id: t.id,
         nome: t.nome,
@@ -50,7 +50,7 @@ export default function Times() {
     setCarregando(true);
 
     try {
-      const response = await axios.post('http://localhost:3000/api/times', {
+      const response = await api.post('/times', {
         nome: novoTime.nome,
         sigla: novoTime.sigla,
         estadio: novoTime.estadio,
@@ -86,7 +86,7 @@ export default function Times() {
     }
 
     try {
-      await axios.delete(`http://localhost:3000/api/times/${id}`);
+      await api.delete(`/times/${id}`);
       setTimes(times.filter((t) => t.id !== id));
       alert('Time excluído com sucesso!');
     } catch (error) {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { Users, Search, Plus, Shield, X, Check, Edit2, Trash2 } from 'lucide-react';
 
 export default function Jogadores() {
@@ -25,7 +25,7 @@ export default function Jogadores() {
 
   async function carregarJogadores() {
     try {
-      const response = await axios.get('http://localhost:3000/api/players');
+      const response = await api.get('/players');
       const formatados = response.data.map((j) => {
         let dataFormatada = '';
         if (j.data_nascimento) {
@@ -124,11 +124,11 @@ export default function Jogadores() {
     try {
       if (jogadorEmEdicao) {
         // Atualização (PUT)
-        await axios.put(`http://localhost:3000/api/players/${jogadorEmEdicao.id}`, payload);
+        await api.put(`/players/${jogadorEmEdicao.id}`, payload);
         alert('Atleta atualizado com sucesso!');
       } else {
         // Criação (POST)
-        await axios.post('http://localhost:3000/api/players', payload);
+        await api.post('/players', payload);
         alert('Atleta cadastrado com sucesso!');
       }
 
@@ -147,7 +147,7 @@ export default function Jogadores() {
     if (!confirmou) return;
 
     try {
-      await axios.delete(`http://localhost:3000/api/players/${jogador.id}`);
+      await api.delete(`/players/${jogador.id}`);
       setJogadores((prev) => prev.filter((j) => j.id !== jogador.id));
       alert('Atleta excluído com sucesso!');
     } catch (error) {

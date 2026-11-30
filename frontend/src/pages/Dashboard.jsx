@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { Shield, Users, Calendar, Trophy, TrendingUp, Activity, ArrowUpRight, Zap, Play } from 'lucide-react';
 
 export default function Dashboard({ onNavegar, usuario }) {
@@ -11,9 +11,9 @@ export default function Dashboard({ onNavegar, usuario }) {
     async function carregarTotais() {
       try {
         const [resTimes, resJogadores, resConfrontos] = await Promise.all([
-          axios.get('http://localhost:3000/api/times'),
-          axios.get('http://localhost:3000/api/players'),
-          axios.get('http://localhost:3000/api/matches'),
+          api.get('/times'),
+          api.get('/players'),
+          api.get('/matches'),
         ]);
 
         setTotalTimes(resTimes.data.length);
@@ -393,7 +393,7 @@ export default function Dashboard({ onNavegar, usuario }) {
               </div>
             </div>
             <a
-              href="http://localhost:3000/api/docs"
+              href={`${api.defaults.baseURL || '/api'}/docs`}
               target="_blank"
               rel="noreferrer"
               style={{

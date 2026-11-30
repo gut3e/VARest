@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LogIn, Mail, Lock, Shield, ArrowRight, AlertCircle } from 'lucide-react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function Login({ onLoginSucesso, onIrParaCadastro }) {
   const [email, setEmail] = useState('');
@@ -14,7 +14,7 @@ export default function Login({ onLoginSucesso, onIrParaCadastro }) {
     setCarregando(true);
 
     try {
-      const response = await axios.post('http://localhost:3000/api/auth/login', {
+      const response = await api.post('/auth/login', {
         email,
         senha,
       });
