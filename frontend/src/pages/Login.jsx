@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { LogIn, Mail, Lock, Shield, ArrowRight, AlertCircle } from 'lucide-react';
+import { LogIn, Mail, Lock, AlertCircle } from 'lucide-react';
 import api from '../services/api';
+import varestLogo from '../assets/varest-logo.jpg';
 
 export default function Login({ onLoginSucesso, onIrParaCadastro }) {
   const [email, setEmail] = useState('');
@@ -39,100 +40,58 @@ export default function Login({ onLoginSucesso, onIrParaCadastro }) {
 
   return (
     <div className="auth-wrapper">
-      {/* Left Pane - Stadium Intelligence Showcase */}
-      <div className="auth-hero-pane">
+      {/* Left Pane - Logo Showcase */}
+      <div
+        className="auth-hero-pane"
+        style={{
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+        }}
+      >
         <div className="auth-hero-pitch" />
 
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
-            <div
-              style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '10px',
-                backgroundColor: '#10b981',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: '1.4rem',
-                color: '#091c15',
-                boxShadow: '0 0 20px rgba(16, 185, 129, 0.4)',
-              }}
-            >
-              ⚽
-            </div>
-            <div>
-              <span style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.03em' }}>VARest</span>
-              <span
-                style={{
-                  display: 'block',
-                  fontSize: '0.7rem',
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  color: '#34d399',
-                }}
-              >
-                TACTICAL INTELLIGENCE
-              </span>
-            </div>
-          </div>
-
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              backgroundColor: 'rgba(16, 185, 129, 0.15)',
-              color: '#34d399',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              padding: '0.25rem 0.65rem',
-              borderRadius: '20px',
-              fontSize: '0.75rem',
-              fontWeight: 700,
-              marginBottom: '1.25rem',
-            }}
-          >
-            <span className="live-pulse" style={{ width: '6px', height: '6px' }}></span>
-            SISTEMA OPERACIONAL
-          </div>
-
-          <h2
-            style={{
-              fontSize: '2.4rem',
-              fontWeight: 800,
-              lineHeight: 1.15,
-              letterSpacing: '-0.03em',
-              marginBottom: '1rem',
-              color: '#ffffff',
-            }}
-          >
-            Gestão analítica e métricas de futebol em tempo real.
-          </h2>
-
-          <p style={{ color: '#9bb0a4', fontSize: '1rem', lineHeight: 1.6, maxWidth: '480px' }}>
-            Monitore clubes, estruture fichas táticas de atletas, sincronize confrontos oficiais e acesse endpoints
-            RESTful estruturados para o ecossistema esportivo.
-          </p>
-        </div>
-
-        {/* Tactical preview pill */}
         <div
           style={{
             position: 'relative',
             zIndex: 1,
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: 'var(--radius-md)',
-            padding: '1.25rem',
-            backdropFilter: 'blur(10px)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '1.75rem',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#34d399' }}>BANCO RELACIONAL POSTGRESQL</span>
-            <span style={{ fontSize: '0.75rem', color: '#9bb0a4' }}>v1.0.0</span>
+          <div
+            style={{
+              width: '260px',
+              height: '260px',
+              borderRadius: '50%',
+              overflow: 'hidden',
+              backgroundColor: '#f3f2ee',
+              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(16, 185, 129, 0.18)',
+            }}
+          >
+            <img
+              src={varestLogo}
+              alt="VARest"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+              }}
+            />
           </div>
-          <p style={{ margin: 0, fontSize: '0.85rem', color: '#e5e7eb' }}>
-            Esquemas de dados modelados para alta integridade: chaves estrangeiras, estatísticas por minuto e registros de títulos.
+
+          <p
+            style={{
+              color: '#a7c4b5',
+              fontSize: '1.05rem',
+              fontWeight: 500,
+              margin: 0,
+              letterSpacing: '-0.01em',
+            }}
+          >
+            Gestão de clubes, atletas e partidas.
           </p>
         </div>
       </div>
@@ -150,10 +109,10 @@ export default function Login({ onLoginSucesso, onIrParaCadastro }) {
                 margin: '0 0 0.35rem 0',
               }}
             >
-              Entrar no VARest
+              Entrar
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', margin: 0 }}>
-              Insira suas credenciais para gerenciar a base de futebol.
+              Acesse sua conta VARest.
             </p>
           </div>
 

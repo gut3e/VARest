@@ -1,5 +1,6 @@
 import React from 'react';
 import { Users, Calendar, Trophy, BarChart2, Shield, LogOut, Radio } from 'lucide-react';
+import varestLogo from '../assets/varest-logo.jpg';
 
 export default function Navbar({ abaAtiva, setAbaAtiva, usuario, onLogout }) {
   const navItems = [
@@ -57,20 +58,26 @@ export default function Navbar({ abaAtiva, setAbaAtiva, usuario, onLogout }) {
           >
             <div
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '8px',
-                backgroundColor: '#10b981',
+                width: '40px',
+                height: '40px',
+                borderRadius: '50%',
+                overflow: 'hidden',
+                backgroundColor: '#f3f2ee',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#091c15',
-                boxShadow: '0 0 16px rgba(16, 185, 129, 0.35)',
-                fontWeight: 800,
-                fontSize: '1.25rem',
+                boxShadow: '0 0 16px rgba(16, 185, 129, 0.25)',
               }}
             >
-              ⚽
+              <img
+                src={varestLogo}
+                alt="VARest"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                }}
+              />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>

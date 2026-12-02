@@ -7,6 +7,7 @@ import Partidas from './pages/Partidas';
 import Titulos from './pages/Titulos';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import varestLogo from './assets/varest-logo.jpg';
 
 export default function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -75,15 +76,44 @@ export default function App() {
           maxWidth: '1280px',
           width: '100%',
           margin: '0 auto',
+          position: 'relative',
         }}
       >
-        {abaAtiva === 'dashboard' && (
-          <Dashboard onNavegar={(aba) => setAbaAtiva(aba)} usuario={usuario} />
-        )}
-        {abaAtiva === 'times' && <Times />}
-        {abaAtiva === 'jogadores' && <Jogadores />}
-        {abaAtiva === 'partidas' && <Partidas />}
-        {abaAtiva === 'titulos' && <Titulos />}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+            zIndex: 0,
+          }}
+        >
+          <img
+            src={varestLogo}
+            alt=""
+            style={{
+              width: 'min(72vh, 72vw)',
+              aspectRatio: '1 / 1',
+              borderRadius: '50%',
+              objectFit: 'cover',
+              opacity: 0.06,
+              mixBlendMode: 'multiply',
+            }}
+          />
+        </div>
+
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          {abaAtiva === 'dashboard' && (
+            <Dashboard onNavegar={(aba) => setAbaAtiva(aba)} usuario={usuario} />
+          )}
+          {abaAtiva === 'times' && <Times />}
+          {abaAtiva === 'jogadores' && <Jogadores />}
+          {abaAtiva === 'partidas' && <Partidas />}
+          {abaAtiva === 'titulos' && <Titulos />}
+        </div>
       </main>
 
       {/* 3. Rodapé Técnico */}
